@@ -1,0 +1,36 @@
+<section id="experience" class="ar-section ar-experience" aria-labelledby="experience-title">
+  <div class="ar-container">
+    <header class="ar-section-head">
+      <h2 id="experience-title" class="ar-section-title" data-reveal>Professional Experience</h2>
+      <p class="ar-section-sub" data-reveal>4.6+ years building enterprise Angular applications.</p>
+    </header>
+
+    <ol class="ar-experience__rail">
+      @for (job of items; track job.company; let i = $index; let first = $first) {
+        <li class="ar-experience__bay" [class.is-lead]="first" data-reveal>
+          <div class="ar-experience__node" aria-hidden="true"><span></span></div>
+          <p class="ar-experience__years ar-mono" aria-hidden="true">{{ job.start }} <i>→</i> {{ job.end }}</p>
+
+          <div class="ar-experience__body">
+            <p class="ar-experience__index ar-mono">0{{ i + 1 }}</p>
+            <h3 class="ar-experience__company">
+              {{ job.company }}
+              @if (job.formerly) {
+                <small>({{ job.formerly }})</small>
+              }
+            </h3>
+            <p class="ar-experience__role">{{ job.designation }}</p>
+            <p class="ar-experience__period">
+              <time>{{ job.period }}</time>
+            </p>
+            <ul class="ar-experience__focus">
+              @for (f of job.focus; track f) {
+                <li>{{ f }}</li>
+              }
+            </ul>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

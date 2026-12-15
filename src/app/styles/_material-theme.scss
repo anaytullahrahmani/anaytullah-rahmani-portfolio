@@ -1,0 +1,71 @@
+@use '@angular/material' as mat;
+@use 'variable' as v;
+
+html {
+  color-scheme: dark;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$red-palette,
+        tertiary: mat.$orange-palette,
+        theme-type: dark,
+      ),
+      typography: (plain-family: v.$font-body, brand-family: v.$font-display),
+      density: 0,
+    )
+  );
+
+  // Keep Material functional but let the portfolio own the look.
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 2px,
+      outlined-container-shape: 2px,
+      text-container-shape: 2px,
+      filled-container-color: v.$angular-red,
+      filled-label-text-color: #fff,
+      outlined-outline-color: rgba(245, 245, 245, 0.28),
+      outlined-label-text-color: v.$soft-white,
+      text-label-text-color: v.$soft-white,
+      filled-label-text-weight: 600,
+      outlined-label-text-weight: 600,
+      filled-label-text-size: 14px,
+      outlined-label-text-size: 14px,
+      text-label-text-size: 14px,
+    )
+  );
+
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 2px,
+      outlined-outline-color: rgba(245, 245, 245, 0.22),
+      outlined-hover-outline-color: rgba(245, 245, 245, 0.5),
+      outlined-focus-outline-color: v.$angular-red,
+      outlined-focus-label-text-color: v.$angular-red,
+      outlined-label-text-color: v.$muted,
+      outlined-input-text-color: v.$soft-white,
+    )
+  );
+
+  @include mat.dialog-overrides(
+    (
+      container-color: v.$carbon-2,
+      container-shape: 2px,
+    )
+  );
+
+  @include mat.tooltip-overrides(
+    (
+      container-color: v.$graphite,
+      supporting-text-color: v.$soft-white,
+    )
+  );
+
+  @include mat.expansion-overrides(
+    (
+      container-background-color: transparent,
+      container-shape: 0,
+      header-text-color: v.$soft-white,
+      container-text-color: v.$muted,
+    )
+  );
+}

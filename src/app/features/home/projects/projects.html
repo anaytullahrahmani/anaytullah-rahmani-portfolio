@@ -1,0 +1,139 @@
+<!-- Enterprise case studies -->
+<section id="projects" class="ar-section ar-projects ar-projects--enterprise" aria-labelledby="enterprise-title">
+  <div class="ar-container">
+    <header class="ar-section-head">
+      <h2 id="enterprise-title" class="ar-section-title" data-reveal>Enterprise Projects</h2>
+      <p class="ar-section-sub" data-reveal>
+        Private enterprise work — no code, screenshots or client data are shown. The interfaces are conceptual
+        illustrations, not captures of the actual systems.
+      </p>
+    </header>
+
+    <div class="ar-projects__cases">
+      @for (p of enterprise; track p.slug; let i = $index; let odd = $odd) {
+        <article class="ar-case" [class.is-flipped]="odd" [style.--accent]="p.accent" data-reveal>
+          <div class="ar-case__visual">
+            <app-project-visual [project]="p" />
+          </div>
+          <div class="ar-case__info">
+            <p class="ar-case__num ar-mono">Case 0{{ i + 1 }}</p>
+            <h3 class="ar-case__title">{{ p.name }}</h3>
+            <p class="ar-case__category">{{ p.category }}</p>
+            <div class="ar-case__tags">
+              <span class="ar-tag ar-tag--red">Enterprise Project</span>
+              <span class="ar-tag"><mat-icon svgIcon="lock" /> Private Repository</span>
+            </div>
+            <p class="ar-case__overview">{{ p.overview }}</p>
+            <ul class="ar-case__features">
+              @for (f of p.features; track f) {
+                <li>{{ f }}</li>
+              }
+            </ul>
+            @if (p.pendingMetric && p.metricConfirmed) {
+              <p class="ar-case__metric">{{ p.pendingMetric }}</p>
+            }
+            <p class="ar-case__stack ar-mono">{{ p.stack.join(' · ') }}</p>
+            <a class="ar-link" [routerLink]="['/projects', p.slug]">Read case study <mat-icon svgIcon="arrow" /></a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Personal project exhibition -->
+<section id="personal-projects" class="ar-section ar-projects ar-projects--personal" aria-labelledby="personal-title">
+  <div class="ar-container">
+    <header class="ar-section-head">
+      <h2 id="personal-title" class="ar-section-title" data-reveal>Personal Projects</h2>
+      <p class="ar-section-sub" data-reveal>Products and experiments I have designed and built end to end.</p>
+    </header>
+
+    @if (ui.mode() === 'immersive') {
+      <div class="ar-exhibit" data-reveal>
+        <div class="ar-exhibit__index" role="tablist" aria-label="Personal projects" aria-orientation="vertical" (keydown)="onKey($event)">
+          @for (p of personal; track p.slug; let i = $index) {
+            <button
+              type="button"
+              role="tab"
+              class="ar-exhibit__tab"
+              [id]="'exhibit-tab-' + i"
+              [class.is-active]="i === index()"
+              [attr.aria-selected]="i === index()"
+              [attr.tabindex]="i === index() ? 0 : -1"
+              aria-controls="exhibit-panel"
+              [style.--accent]="p.accent"
+              (click)="show(i)"
+            >
+              <span class="ar-mono">0{{ i + 1 }}</span>
+              <span class="ar-exhibit__tab-name">{{ p.name }}</span>
+              <span class="ar-exhibit__tab-status">{{ p.status }}</span>
+            </button>
+          }
+        </div>
+
+        <div id="exhibit-panel" class="ar-exhibit__stage" role="tabpanel" [style.--accent]="current().accent">
+          <div class="ar-exhibit__display">
+            <div class="ar-exhibit__screen">
+              @for (p of [current()]; track p.slug) {
+                <app-project-visual class="ar-exhibit__visual" [project]="p" />
+              }
+            </div>
+            <div class="ar-exhibit__neck" aria-hidden="true"></div>
+            <div class="ar-exhibit__base" aria-hidden="true"></div>
+          </div>
+
+          <div class="ar-exhibit__info" aria-live="polite">
+            <div class="ar-exhibit__meta">
+              <span class="ar-tag ar-tag--bronze">{{ current().status }}</span>
+              <span class="ar-mono">{{ current().category }}</span>
+            </div>
+            <h3 class="ar-exhibit__title">{{ current().name }}</h3>
+            <p class="ar-exhibit__overview">{{ current().overview }}</p>
+            <ul class="ar-exhibit__stack">
+              @for (s of current().stack; track s) {
+                <li>{{ s }}</li>
+              }
+            </ul>
+            <div class="ar-exhibit__actions">
+              @if (current().liveUrl) {
+                <a mat-flat-button class="ar-btn ar-btn--primary" [href]="current().liveUrl" target="_blank" rel="noopener">
+                  Live demo <mat-icon iconPositionEnd svgIcon="external" />
+                </a>
+              }
+              <a mat-stroked-button class="ar-btn ar-btn--ghost" [href]="current().repoUrl ?? github" target="_blank" rel="noopener">
+                <mat-icon svgIcon="github" /> {{ current().repoUrl ? 'Repository' : 'GitHub profile' }}
+              </a>
+              <a mat-button class="ar-btn" [routerLink]="['/projects', current().slug]">Details <mat-icon iconPositionEnd svgIcon="arrow" /></a>
+            </div>
+            <div class="ar-exhibit__nav">
+              <button type="button" (click)="show(index() - 1)" aria-label="Previous project"><mat-icon svgIcon="back" /></button>
+              <span class="ar-mono">{{ index() + 1 }} / {{ personal.length }}</span>
+              <button type="button" (click)="show(index() + 1)" aria-label="Next project"><mat-icon svgIcon="arrow" /></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <!-- Recruiter mode: everything visible at once -->
+      <ul class="ar-projects__list">
+        @for (p of personal; track p.slug) {
+          <li class="ar-projects__row">
+            <div>
+              <h3><a [routerLink]="['/projects', p.slug]">{{ p.name }}</a></h3>
+              <p>{{ p.overview }}</p>
+              <p class="ar-mono">{{ p.stack.join(' · ') }}</p>
+            </div>
+            <div class="ar-projects__row-links">
+              <span class="ar-tag ar-tag--bronze">{{ p.status }}</span>
+              @if (p.liveUrl) {
+                <a class="ar-link" [href]="p.liveUrl" target="_blank" rel="noopener">Live <mat-icon svgIcon="external" /></a>
+              }
+              <a class="ar-link" [href]="p.repoUrl ?? github" target="_blank" rel="noopener">{{ p.repoUrl ? 'Repo' : 'GitHub' }}</a>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

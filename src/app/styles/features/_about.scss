@@ -1,0 +1,93 @@
+@use '../variable' as v;
+
+.ar-about {
+  background:
+    radial-gradient(ellipse 40% 50% at 10% 20%, rgba(182, 155, 125, 0.06), transparent 70%),
+    v.$carbon;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__photo {
+    position: sticky;
+    top: 96px;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    @media (max-width: 860px) {
+      position: relative;
+      top: 0;
+      width: 200px;
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: 14px;
+    color: v.$muted;
+    font-size: clamp(15px, 1.1vw, 17px);
+    max-width: 68ch;
+
+    strong {
+      color: v.$soft-white;
+      font-weight: 600;
+    }
+  }
+
+  &__intro {
+    color: v.$soft-white;
+    font-size: clamp(16px, 1.25vw, 18px);
+  }
+
+  &__ledger {
+    margin: 32px 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid v.$line;
+
+    > div {
+      padding: 14px 16px 14px 0;
+      border-bottom: 1px solid v.$line;
+    }
+
+    dt {
+      font-size: 12px;
+      font-weight: 600;
+      color: v.$bronze;
+    }
+
+    dd {
+      margin: 4px 0 0;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    @media (max-width: 700px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__focus {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    li {
+      font-size: 13px;
+      padding: 6px 11px;
+      border: 1px solid v.$line;
+      background: rgba(255, 255, 255, 0.02);
+    }
+  }
+}

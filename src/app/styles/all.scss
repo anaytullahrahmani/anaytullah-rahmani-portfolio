@@ -1,0 +1,16 @@
+// Central stylesheet entry point (imported once from src/styles.scss).
+@use 'material-theme';
+@use 'common';
+@use 'animations';
+@use 'forms';
+@use 'layout';
+
+@use 'features/hero';
+@use 'features/about';
+@use 'features/skills';
+@use 'features/experience';
+@use 'features/projects';
+@use 'features/education';
+@use 'features/resume';
+@use 'features/contact';
+@use 'features/project-details';

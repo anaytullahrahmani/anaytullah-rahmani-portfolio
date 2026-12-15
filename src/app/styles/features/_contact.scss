@@ -1,0 +1,206 @@
+@use '../variable' as v;
+
+.ar-contact {
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(255, 49, 88, 0.14), transparent 70%),
+    linear-gradient(180deg, v.$carbon, #0a0a0c);
+  border-top: 1px solid v.$line;
+  overflow-x: clip;
+
+  &__desk {
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+    position: relative;
+    padding-bottom: 40px;
+
+    // desk surface line
+    &::after {
+      content: '';
+      position: absolute;
+      left: -5vw;
+      right: -5vw;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 49, 88, 0.7), transparent);
+      box-shadow: 0 0 24px rgba(255, 49, 88, 0.5);
+    }
+
+    @media (max-width: 960px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__card-wrap {
+    perspective: 1200px;
+    max-width: 520px;
+  }
+
+  &__card {
+    position: relative;
+    padding: 26px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 40%),
+      linear-gradient(160deg, #1d1c20, #111114);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transform: rotateX(8deg) rotateY(10deg) rotateZ(-2deg);
+    transition: transform 0.6s;
+    box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.9);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: v.$angular-red;
+      box-shadow: 0 0 20px v.$angular-red;
+    }
+
+    &:hover {
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce), (max-width: 960px) {
+      transform: none;
+    }
+  }
+
+  &__card-shadow {
+    height: 20px;
+    margin: 10px 10% 0;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7), transparent 70%);
+  }
+
+  &__card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    .ar-mono {
+      font-size: 12px;
+      color: v.$bronze;
+    }
+  }
+
+  &__card-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font: 700 13px v.$font-mono;
+    background: v.$angular-red;
+    clip-path: polygon(50% 0, 100% 18%, 92% 82%, 50% 100%, 8% 82%, 0 18%);
+  }
+
+  &__card-name {
+    margin-top: 28px;
+    font-family: v.$font-display;
+    font-size: clamp(20px, 1.8vw, 24px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__card-role {
+    margin-top: 6px;
+    color: v.$angular-red;
+    font-weight: 600;
+  }
+
+  &__channels {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid v.$line;
+    display: grid;
+    gap: 10px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: v.$soft-white;
+      text-decoration: none;
+      font-size: 14px;
+      word-break: break-all;
+
+      .mat-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        color: v.$muted;
+      }
+
+      &:hover {
+        color: v.$angular-red;
+
+        .mat-icon {
+          color: v.$angular-red;
+        }
+      }
+    }
+  }
+
+  &__laptop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__screen {
+    width: 100%;
+    padding: 0 24px 20px;
+    background: #0d0d10;
+    border: 10px solid #1c1c21;
+    border-bottom-width: 14px;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 0 0 1px #000, 0 30px 80px -40px rgba(255, 49, 88, 0.45);
+
+    @media (max-width: 520px) {
+      padding: 0 14px 14px;
+      border-width: 6px;
+    }
+  }
+
+  &__screen-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 -24px 20px;
+    padding: 10px 16px;
+    font-size: 11px;
+    color: v.$muted;
+    border-bottom: 1px solid v.$line;
+    background: #121216;
+
+    span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: v.$angular-red;
+    }
+
+    @media (max-width: 520px) {
+      margin: 0 -14px 16px;
+    }
+  }
+
+  &__hinge {
+    width: 104%;
+    height: 10px;
+    background: linear-gradient(180deg, #2a2a30, #151518);
+    border-radius: 0 0 6px 6px;
+  }
+
+  &__keyboard {
+    width: 30%;
+    height: 4px;
+    margin-top: 2px;
+    background: #222227;
+    border-radius: 0 0 4px 4px;
+  }
+}

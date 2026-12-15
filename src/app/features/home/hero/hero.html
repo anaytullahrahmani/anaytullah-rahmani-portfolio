@@ -1,0 +1,141 @@
+<section
+  id="home"
+  class="ar-hero"
+  [class.is-cinematic]="(phase() === 'loading' && !skipRequested()) || phase() === 'playing'"
+  [class.is-playing]="phase() === 'playing'"
+  [class.is-static]="!usesCanvas() || (phase() === 'loading' && skipRequested())"
+  [class.is-recruiter]="isRecruiter()"
+  aria-labelledby="hero-title"
+>
+  @if (!isRecruiter()) {
+    <!-- Stage: live WebGL scene, or a rendered still of the same scene as fallback -->
+    <div class="ar-hero__stage" aria-hidden="true">
+      <canvas #canvas class="ar-hero__canvas"></canvas>
+      <div class="ar-hero__static">
+        <img class="ar-hero__poster" src="images/hero/hero-poster.webp" alt="" width="1600" height="900" fetchpriority="high" />
+      </div>
+      <div class="ar-hero__scrim"></div>
+    </div>
+
+    <!-- Loading screen: same look as the index.html boot loader; hides on the first rendered frame -->
+    @if (phase() === 'loading' && !skipRequested()) {
+      <div class="ar-loader" role="status" aria-live="polite">
+        <div class="ar-loader__mark" aria-hidden="true"><span></span></div>
+        <p class="ar-loader__eyebrow">{{ loadingTitle }}</p>
+        <p class="ar-loader__title">{{ loadingText }}</p>
+        <p class="ar-loader__text">{{ introText }}</p>
+        <div class="ar-loader__bar is-indeterminate"><span></span></div>
+      </div>
+    }
+
+    <!-- Labels shown during the transformation -->
+    <div class="ar-hero__labels" aria-hidden="true">
+      <p class="ar-hero__label ar-hero__label--intro" data-tech-label="intro">
+        <span class="ar-hero__label-index">{{ heroTitle }}</span>
+        <span class="ar-hero__label-name">{{ introText }}</span>
+      </p>
+      <p class="ar-hero__label ar-hero__label--primary" data-tech-label="angular">
+        <span class="ar-hero__label-index">01 / 06</span>
+        <span class="ar-hero__label-name">{{ angularText }}</span>
+      </p>
+      <p class="ar-hero__label" data-tech-label="javascript">
+        <span class="ar-hero__label-index">02 / 06</span>
+        <span class="ar-hero__label-name">{{ javascriptText }}</span>
+      </p>
+      <p class="ar-hero__label" data-tech-label="typescript">
+        <span class="ar-hero__label-index">03 / 06</span>
+        <span class="ar-hero__label-name">{{ typescriptText }}</span>
+      </p>
+      <p class="ar-hero__label" data-tech-label="html">
+        <span class="ar-hero__label-index">04 / 06</span>
+        <span class="ar-hero__label-name">{{ htmlText }}</span>
+      </p>
+      <p class="ar-hero__label" data-tech-label="css">
+        <span class="ar-hero__label-index">05 / 06</span>
+        <span class="ar-hero__label-name">{{ cssText }}</span>
+      </p>
+      <p class="ar-hero__label" data-tech-label="dotnet">
+        <span class="ar-hero__label-index">06 / 06</span>
+        <span class="ar-hero__label-name">{{ dotnetText }}</span>
+      </p>
+      <p class="ar-hero__label" data-tech-label="rain">
+        <span class="ar-hero__label-index">+23</span>
+        <span class="ar-hero__label-name">{{ skillsRainText }}</span>
+      </p>
+      <p class="ar-hero__label" data-tech-label="final">
+        <span class="ar-hero__label-index">{{ heroTitle }}</span>
+        <span class="ar-hero__label-name">{{ finalRevealText }}</span>
+      </p>
+    </div>
+  } @else {
+    <!-- Recruiter Mode: real photo (or neutral placeholder), no effects -->
+    <figure class="ar-hero__photo">
+      <img src="images/profile/profile.webp" alt="MD Anaytullah Rahmani" width="600" height="750" fetchpriority="high" />
+    </figure>
+  }
+
+  <!-- Real HTML content: always present for SEO, screen readers and fallbacks -->
+  <div class="ar-hero__content">
+    @if (!isRecruiter()) {
+      <p class="ar-hero__concept" data-hero-reveal>{{ heroTitle }}</p>
+    }
+    <h1 id="hero-title" class="ar-hero__title" data-hero-reveal>MD Anaytullah Rahmani</h1>
+    <p class="ar-hero__role" data-hero-reveal>Senior Angular Developer</p>
+    <p class="ar-hero__exp" data-hero-reveal>
+      <span class="ar-hero__exp-num">4.6+</span>
+      <span>Years of Professional Experience</span>
+    </p>
+    <p class="ar-hero__secondary" data-hero-reveal>{{ skillsRainText }}. {{ finalRevealText }}.</p>
+    <p class="ar-hero__tagline" data-hero-reveal>{{ heroTagline }}</p>
+
+    <div class="ar-hero__actions" data-hero-reveal>
+      <a mat-flat-button class="ar-btn ar-btn--primary" href="#projects" (click)="$event.preventDefault(); scrollTo('projects')">
+        Explore My Work <mat-icon iconPositionEnd svgIcon="arrow" />
+      </a>
+      @if (resume.status() === 'available') {
+        <a mat-stroked-button class="ar-btn ar-btn--ghost" [href]="resume.url" target="_blank" rel="noopener">
+          <mat-icon svgIcon="doc" /> View Resume
+        </a>
+        <a mat-stroked-button class="ar-btn ar-btn--ghost" [href]="resume.url" [attr.download]="resume.fileName">
+          <mat-icon svgIcon="download" /> Download Resume
+        </a>
+      } @else {
+        <a mat-stroked-button class="ar-btn ar-btn--ghost" href="#resume" (click)="$event.preventDefault(); scrollTo('resume')">
+          <mat-icon svgIcon="doc" /> View Resume
+        </a>
+      }
+      <a mat-stroked-button class="ar-btn ar-btn--ghost" href="#contact" (click)="$event.preventDefault(); scrollTo('contact')">
+        <mat-icon svgIcon="mail" /> Contact Me
+      </a>
+    </div>
+
+    @if (isRecruiter()) {
+      <dl class="ar-hero__facts">
+        <div><dt>Core stack</dt><dd>Angular · TypeScript · RxJS</dd></div>
+        <div><dt>Focus</dt><dd>Enterprise web applications</dd></div>
+        <div><dt>Experience</dt><dd>4.6+ years</dd></div>
+        <div><dt>Education</dt><dd>MCA · PIEM, Delhi</dd></div>
+      </dl>
+    }
+  </div>
+
+  @if (!isRecruiter()) {
+    <!-- Intro controls -->
+    <div class="ar-hero__controls">
+      @if ((phase() === 'loading' && !skipRequested()) || phase() === 'playing') {
+        <button type="button" mat-stroked-button class="ar-btn ar-btn--ghost ar-hero__skip" (click)="skip()">
+          Skip Intro <mat-icon iconPositionEnd svgIcon="skip" />
+        </button>
+      }
+      @if (phase() === 'done' || (phase() === 'static' && !webglFailed())) {
+        <button type="button" class="ar-hero__replay" (click)="replay()">
+          <mat-icon svgIcon="replay" /> {{ phase() === 'static' ? 'Play cinematic intro' : 'Replay animation' }}
+        </button>
+      }
+    </div>
+
+    @if (phase() === 'playing') {
+      <div class="ar-hero__progress" aria-hidden="true"><span #progress></span></div>
+    }
+  }
+</section>

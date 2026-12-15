@@ -1,0 +1,57 @@
+<section id="resume" class="ar-section ar-resume" aria-labelledby="resume-title">
+  <div class="ar-container ar-resume__inner" data-reveal>
+    <div class="ar-resume__doc" aria-hidden="true">
+      <span class="ar-resume__doc-head"></span>
+      <span></span><span></span><span class="is-short"></span>
+      <span class="ar-resume__doc-rule"></span>
+      <span></span><span></span><span class="is-short"></span>
+      <b>PDF</b>
+    </div>
+
+    <div class="ar-resume__text">
+      <h2 id="resume-title" class="ar-section-title">Resume</h2>
+      @if (me.resume) {
+        <p class="ar-section-sub">
+         
+        </p>
+      } @else {
+        <p class="ar-section-sub">
+           Message me on <a class="social-link" [href]="me.linkedIn" target="_blank" rel="noopener">LinkedIn</a> and I will share the latest
+          version.
+        </p>
+      }
+    </div>
+
+    <div class="ar-resume__actions">
+      @if (me.resume) {
+        <a
+          mat-flat-button
+          class="ar-btn ar-btn--primary"
+          [href]="me.resume"
+          target="_blank"
+          rel="noopener"
+        >
+          <mat-icon svgIcon="doc" /> View Resume
+        </a>
+        <a
+          mat-stroked-button
+          class="ar-btn ar-btn--ghost"
+          [href]="me.resume"
+          [attr.download]="me.fileName"
+        >
+          <mat-icon svgIcon="download" /> Download Resume
+        </a>
+      } @else {
+        <a
+          mat-flat-button
+          class="ar-btn ar-btn--primary"
+          href="https://linkedin.com/in/anaytrahman"
+          target="_blank"
+          rel="noopener"
+        >
+          <mat-icon svgIcon="linkedin" /> Connect me on LinkedIn
+        </a>
+      }
+    </div>
+  </div>
+</section>

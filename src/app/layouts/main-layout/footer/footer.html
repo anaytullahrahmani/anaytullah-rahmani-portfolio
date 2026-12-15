@@ -1,0 +1,35 @@
+<footer class="ar-footer">
+  <div class="ar-footer__inner">
+    <div class="ar-footer__id">
+      <p class="ar-footer__name">MD Anaytullah Rahmani</p>
+      <p class="ar-footer__role">Senior Angular Developer</p>
+      <p class="ar-footer__line">I don't just write code. I engineer experiences.</p>
+    </div>
+
+    <nav class="ar-footer__nav" aria-label="Footer">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#resume">Resume</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <div class="ar-footer__social">
+      <a href="https://github.com/anaytrahman" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <mat-icon svgIcon="github" /> GitHub
+      </a>
+      <a href="https://linkedin.com/in/anaytrahman" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <mat-icon svgIcon="linkedin" /> LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <div class="ar-footer__base">
+    <span>© {{ year }} MD Anaytullah Rahmani. All rights reserved.</span>
+    <span class="ar-mono">Built with Angular 21 · Three.js · GSAP</span>
+    <button type="button" class="ar-footer__top" (click)="backToTop()">
+      Back to top <mat-icon svgIcon="up" />
+    </button>
+  </div>
+</footer>

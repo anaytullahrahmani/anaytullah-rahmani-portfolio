@@ -1,0 +1,69 @@
+<section id="skills" class="ar-section ar-skills" aria-labelledby="skills-title">
+  <div class="ar-container">
+    <header class="ar-section-head">
+      <h2 id="skills-title" class="ar-section-title" data-reveal>Technical Expertise</h2>
+      <p class="ar-section-sub" data-reveal>
+        Angular at the core, with each layer ordered by depth — from core expertise to familiarity and ongoing learning.
+        @if (show3d()) {
+          Select a module in the model or a layer in the list.
+        }
+      </p>
+    </header>
+
+    <div class="ar-skills__layout" [class.has-3d]="show3d()">
+      @if (show3d()) {
+        <div class="ar-skills__model" data-reveal>
+          <canvas #canvas class="ar-skills__canvas" aria-hidden="true"></canvas>
+          <span class="ar-skills__model-label ar-mono">Angular · core runtime</span>
+        </div>
+      }
+
+      <div class="ar-skills__panel">
+        <div class="ar-skills__layers" role="tablist" aria-label="Skill layers">
+          @for (cat of categories; track cat.id; let i = $index) {
+            <button
+              type="button"
+              role="tab"
+              class="ar-skills__layer"
+              [class.is-active]="cat.id === activeId()"
+              [attr.aria-selected]="cat.id === activeId()"
+              [attr.aria-controls]="'skill-panel'"
+              [style.--layer-color]="cat.color"
+              (click)="select(cat.id)"
+            >
+              <span class="ar-skills__layer-num ar-mono">L{{ i + 1 }}</span>
+              <span class="ar-skills__layer-title">{{ cat.title }}</span>
+              <span class="ar-skills__layer-level">{{ cat.levelLabel }}</span>
+            </button>
+          }
+        </div>
+
+        <div id="skill-panel" class="ar-skills__detail" role="tabpanel" [style.--layer-color]="active().color">
+          <p class="ar-skills__detail-level ar-mono">{{ active().levelLabel }}</p>
+          <h3>{{ active().title }}</h3>
+          <p class="ar-skills__detail-summary">{{ active().summary }}</p>
+          <ul class="ar-skills__chips">
+            @for (skill of active().skills; track skill) {
+              <li [class.is-picked]="skill === pickedSkill()">{{ skill }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Complete overview, always readable without interaction -->
+    <div class="ar-skills__matrix" data-reveal>
+      @for (cat of categories; track cat.id) {
+        <div class="ar-skills__column" [attr.data-level]="cat.level" [style.--layer-color]="cat.color">
+          <h3>{{ cat.title }}</h3>
+          <p class="ar-mono">{{ cat.levelLabel }}</p>
+          <ul>
+            @for (skill of cat.skills; track skill) {
+              <li>{{ skill }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

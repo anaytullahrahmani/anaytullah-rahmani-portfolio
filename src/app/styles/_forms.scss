@@ -1,0 +1,41 @@
+@use 'variable' as v;
+
+.ar-form {
+  display: grid;
+  gap: 4px;
+
+  .mat-mdc-form-field {
+    width: 100%;
+  }
+
+  .mdc-text-field--outlined {
+    background: rgba(9, 9, 11, 0.55);
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+
+    @media (max-width: 600px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  &__hint {
+    font-size: 13px;
+    color: v.$muted;
+  }
+}

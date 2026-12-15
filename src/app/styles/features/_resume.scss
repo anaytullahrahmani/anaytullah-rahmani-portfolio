@@ -1,0 +1,83 @@
+@use '../variable' as v;
+
+.ar-resume {
+  background: v.$carbon;
+  padding-top: 0;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid v.$line;
+    background:
+      radial-gradient(ellipse 30% 100% at 0% 50%, rgba(255, 49, 88, 0.1), transparent 70%),
+      rgba(255, 255, 255, 0.015);
+
+    @media (max-width: 860px) {
+      grid-template-columns: auto minmax(0, 1fr);
+
+      .ar-resume__actions {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  &__doc {
+    position: relative;
+    width: 76px;
+    aspect-ratio: 1 / 1.414;
+    padding: 9px 8px;
+    background: #f1efec;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transform: rotate(-4deg);
+    box-shadow: 6px 8px 0 -1px rgba(255, 49, 88, 0.85);
+
+    span {
+      height: 3px;
+      background: #c9c5bf;
+
+      &.is-short {
+        width: 60%;
+      }
+    }
+
+    b {
+      position: absolute;
+      right: 6px;
+      bottom: 5px;
+      font: 700 9px v.$font-mono;
+      color: v.$angular-red;
+    }
+  }
+
+  &__doc-head {
+    height: 6px !important;
+    width: 70%;
+    background: #222 !important;
+    margin-bottom: 4px;
+  }
+
+  &__doc-rule {
+    height: 1px !important;
+    background: v.$angular-red !important;
+    width: 30%;
+    margin-top: 4px;
+  }
+
+  &__text {
+    .ar-section-sub strong {
+      color: v.$soft-white;
+      font-weight: 600;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

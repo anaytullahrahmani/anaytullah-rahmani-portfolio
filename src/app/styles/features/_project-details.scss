@@ -1,0 +1,164 @@
+@use '../variable' as v;
+
+.ar-detail {
+  padding-top: 104px;
+  background:
+    radial-gradient(ellipse 50% 40% at 80% 0%, color-mix(in srgb, var(--accent, #ff3158) 16%, transparent), transparent 70%),
+    v.$carbon;
+
+  &__back {
+    margin-bottom: 36px;
+  }
+
+  &__head {
+    max-width: 960px;
+  }
+
+  &__category {
+    margin-top: 12px;
+    color: v.$bronze;
+    font-size: 18px;
+  }
+
+  &__tags {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    .ar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mat-icon {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  &__visual {
+    margin-top: 32px;
+    max-width: 880px;
+  }
+
+  &__grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    p {
+      color: #cfcfd5;
+    }
+  }
+
+  &__h {
+    margin: 36px 0 12px;
+    font-family: v.$font-display;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  &__lead {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  &__features {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    color: #cfcfd5;
+  }
+
+  &__aside {
+    align-self: start;
+    padding: 28px;
+    border: 1px solid v.$line;
+    border-top: 2px solid var(--accent);
+
+    dl {
+      margin: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    dt {
+      font-size: 12px;
+      font-weight: 600;
+      color: v.$bronze;
+    }
+
+    dd {
+      margin: 6px 0 0;
+    }
+  }
+
+  &__stack {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    li {
+      font: 12px v.$font-mono;
+      padding: 4px 8px;
+      border: 1px solid v.$line;
+    }
+  }
+
+  &__actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__private {
+    font-size: 14px;
+  }
+
+  &__next {
+    margin-top: 56px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 0;
+    border-top: 1px solid v.$line;
+    border-bottom: 1px solid v.$line;
+    text-decoration: none;
+
+    .ar-mono {
+      font-size: 12px;
+      color: v.$muted;
+    }
+
+    strong {
+      font-family: v.$font-display;
+      font-size: clamp(18px, 1.8vw, 24px);
+    }
+
+    .mat-icon {
+      margin-left: auto;
+      color: var(--accent);
+    }
+
+    &:hover strong {
+      color: var(--accent, v.$angular-red);
+    }
+  }
+}

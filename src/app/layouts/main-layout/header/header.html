@@ -1,0 +1,64 @@
+<header class="ar-header" [class.is-scrolled]="scrolled()" [class.is-open]="menuOpen()">
+  <div class="ar-header__bar">
+    <a class="ar-header__brand" href="/" (click)="go('home', $event)" aria-label="MD Anaytullah Rahmani — home">
+      <span class="ar-header__mark" aria-hidden="true">AR</span>
+      <span class="ar-header__name">
+        MD Anaytullah Rahmani
+        <small>{{ Me.role }}</small>
+      </span>
+    </a>
+
+    <nav class="ar-header__nav" id="primary-nav" aria-label="Primary">
+      <a href="/" [class.is-active]="active() === 'home'" (click)="go('home', $event)">Home</a>
+      <a href="/#about" [class.is-active]="active() === 'about'" (click)="go('about', $event)">About</a>
+      <a href="/#skills" [class.is-active]="active() === 'skills'" (click)="go('skills', $event)">Skills</a>
+      <a href="/#experience" [class.is-active]="active() === 'experience'" (click)="go('experience', $event)">Experience</a>
+      <a href="/#projects" [class.is-active]="active() === 'projects' || active() === 'personal-projects'" (click)="go('projects', $event)">Projects</a>
+      <a href="/#resume" [class.is-active]="active() === 'resume' || active() === 'education'" (click)="go('resume', $event)">Resume</a>
+      <a href="/#contact" [class.is-active]="active() === 'contact'" (click)="go('contact', $event)">Contact</a>
+
+      <div class="ar-header__mobile-extras">
+        <button type="button" mat-stroked-button class="ar-btn" (click)="ui.toggleMode(); menuOpen.set(false)">
+          <mat-icon [svgIcon]="ui.mode() === 'immersive' ? 'list' : 'cube'" />
+          {{ ui.mode() === 'immersive' ? 'Switch to Recruiter Mode' : 'Switch to Immersive Mode' }}
+        </button>
+      </div>
+    </nav>
+
+    <div class="ar-header__tools">
+      @if (ui.mode() === 'immersive') {
+        <button
+          type="button"
+          mat-icon-button
+          class="ar-header__icon"
+          matTooltip="Replay intro"
+          aria-label="Replay intro animation"
+          (click)="ui.requestReplay()"
+        >
+          <mat-icon svgIcon="replay" />
+        </button>
+      }
+
+      <div class="ar-mode-switch" role="group" aria-label="Browsing mode">
+        <button type="button" [attr.aria-pressed]="ui.mode() === 'immersive'" (click)="ui.setMode('immersive')">
+          <mat-icon svgIcon="cube" /> <span>Immersive</span>
+        </button>
+        <button type="button" [attr.aria-pressed]="ui.mode() === 'recruiter'" (click)="ui.setMode('recruiter')">
+          <mat-icon svgIcon="list" /> <span>Recruiter</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        mat-icon-button
+        class="ar-header__menu-btn"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="primary-nav"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+        (click)="toggleMenu()"
+      >
+        <mat-icon [svgIcon]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+</header>

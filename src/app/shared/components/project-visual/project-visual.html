@@ -1,0 +1,81 @@
+<figure class="ar-visual" [style.--accent]="project().accent">
+  @if (project().image && !project().imageIsPlaceholder) {
+    <img class="ar-visual__img" [src]="project().image" [alt]="project().name + ' screenshot'" loading="lazy" />
+  } @else {
+    <div class="ar-visual__window" role="img" [attr.aria-label]="caption() + ' for ' + project().name">
+      <div class="ar-visual__chrome">
+        <i></i><i></i><i></i>
+        <span>{{ project().name }}</span>
+      </div>
+
+      @switch (variant()) {
+        @case ('pipeline') {
+          <div class="ar-visual__pipeline">
+            @for (col of ['Scheduled', 'Interviewed', 'Approval', 'Offer']; track col; let i = $index) {
+              <div class="ar-visual__col">
+                <b>{{ col }}</b>
+                @for (n of [0, 1, 2].slice(0, 3 - (i % 2)); track n) {
+                  <span class="ar-visual__card" [class.is-hot]="i === 2 && n === 0"></span>
+                }
+              </div>
+            }
+          </div>
+        }
+        @case ('calendar') {
+          <div class="ar-visual__calendar">
+            <div class="ar-visual__grid">
+              @for (d of days; track $index) {
+                <span [attr.data-l]="d"></span>
+              }
+            </div>
+            <div class="ar-visual__bars">
+              @for (b of bars; track $index) {
+                <span [style.height.%]="b"></span>
+              }
+            </div>
+          </div>
+        }
+        @case ('components') {
+          <div class="ar-visual__components">
+            <span class="ar-visual__btn">Primary</span>
+            <span class="ar-visual__btn is-ghost">Secondary</span>
+            <span class="ar-visual__input"></span>
+            <span class="ar-visual__toggle"></span>
+            <span class="ar-visual__table"><i></i><i></i><i></i><i></i></span>
+            <span class="ar-visual__modal"><i></i><i></i></span>
+          </div>
+        }
+        @case ('dashboard') {
+          <div class="ar-visual__dashboard">
+            <aside><i></i><i></i><i></i><i></i></aside>
+            <div>
+              <span class="ar-visual__kpis"><i></i><i></i><i></i></span>
+              <span class="ar-visual__chart">
+                @for (b of bars; track $index) {
+                  <i [style.height.%]="b"></i>
+                }
+              </span>
+            </div>
+          </div>
+        }
+        @default {
+          <div class="ar-visual__site">
+            <span class="ar-visual__nav"><i></i><i></i><i></i></span>
+            <span class="ar-visual__hero-block">
+              <b>{{ project().name }}</b>
+              <small>{{ project().category }}</small>
+            </span>
+            <span class="ar-visual__tiles"><i></i><i></i><i></i></span>
+          </div>
+        }
+      }
+    </div>
+  }
+  <figcaption class="ar-placeholder-note">
+    @if (project().image && !project().imageIsPlaceholder) {
+      Screenshot
+    } @else {
+      {{ caption() }}
+    }
+  </figcaption>
+</figure>

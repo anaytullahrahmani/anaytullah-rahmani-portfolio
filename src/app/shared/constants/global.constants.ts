@@ -1,0 +1,30 @@
+export const aboutMe = {
+  totalExperience: '4.6 Years',
+  fullName: 'MD Anaytullah Rahmani',
+  shortName: 'Anayt Rahman',
+  email: 'anaytrahmani1@gmail.com',
+  role: 'Senior Frontend Developer | Angular/ React ',
+  currentLocation: 'Delhi, India',
+  phone: 'N/A',
+  linkedIn: 'https://www.linkedin.com/in/anaytrahman/',
+  github: 'https://github.com/anaytrahman',
+  highestEducation: 'MCA · PIEM',
+  resume: 'files/Anaytullah_Rahmani_Angular_Developer_Resume.pdf',
+ fileName: 'Anaytullah_Rahmani_Angular_Developer_Resume.pdf',
+  organizationExp: [
+    {
+      name: 'Infogain India',
+      designation: 'Software Engineer (Contract)',
+      startDate: 'Jan 2022',
+      endDate: 'Jul 2022',
+      experience: '6 Months',
+    },
+    {
+      name: 'Tenarai (formerly Infogain)',
+      designation: 'Senior Angular Developer',
+      startDate: 'Jul 2022',
+      endDate: 'Aug 2026',
+      experience: '4 Years 2 Months',
+    },
+  ],
+};

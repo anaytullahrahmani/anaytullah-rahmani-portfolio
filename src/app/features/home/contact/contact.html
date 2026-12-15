@@ -1,0 +1,102 @@
+<section id="contact" class="ar-section ar-contact" aria-labelledby="contact-title">
+  <div class="ar-container">
+    <header class="ar-section-head">
+      <h2 id="contact-title" class="ar-section-title" data-reveal>Contact Me</h2>
+      <p class="ar-section-sub" data-reveal>Open to Angular and frontend roles, and to freelance work on Angular applications and web interfaces.</p>
+    </header>
+
+    <div class="ar-contact__desk">
+      <!-- Digital business card -->
+      <div class="ar-contact__card-wrap" data-reveal>
+        <article class="ar-contact__card" aria-label="Digital business card">
+          <div class="ar-contact__card-top">
+            <span class="ar-contact__card-mark" aria-hidden="true">AR</span>
+            <span class="ar-mono">Angular · TypeScript · RxJS</span>
+          </div>
+          <p class="ar-contact__card-name">MD Anaytullah Rahmani</p>
+          <p class="ar-contact__card-role">Senior Angular Developer</p>
+          <ul class="ar-contact__channels">
+            <li>
+              <a [href]="linkedin" target="_blank" rel="noopener"><mat-icon svgIcon="linkedin" /> linkedin.com/in/anaytrahman</a>
+            </li>
+            <li>
+              <a [href]="github" target="_blank" rel="noopener"><mat-icon svgIcon="github" /> github.com/anaytrahman</a>
+            </li>
+            <li>
+              <a [href]="portfolio" target="_blank" rel="noopener"><mat-icon svgIcon="external" /> anayttech.vercel.app</a>
+            </li>
+            @if (email) {
+              <li><a [href]="'mailto:' + email"><mat-icon svgIcon="mail" /> {{ email }}</a></li>
+            }
+            @if (whatsapp) {
+              <li>
+                <a [href]="'https://wa.me/' + whatsapp" target="_blank" rel="noopener"><mat-icon svgIcon="whatsapp" /> WhatsApp</a>
+              </li>
+            }
+          </ul>
+        </article>
+        <div class="ar-contact__card-shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Laptop with the message form -->
+      <div class="ar-contact__laptop" data-reveal>
+        <div class="ar-contact__screen">
+          <p class="ar-contact__screen-bar ar-mono"><span></span> new-message.ts</p>
+          <form class="ar-form" [formGroup]="form" (ngSubmit)="hasDirectChannel ? send(email ? 'email' : 'whatsapp') : sendViaLinkedIn()" novalidate>
+            <div class="ar-form__row">
+              <mat-form-field appearance="outline">
+                <mat-label>Your name</mat-label>
+                <input matInput formControlName="name" autocomplete="name" />
+                @if (form.controls.name.hasError('required')) {
+                  <mat-error>Please add your name.</mat-error>
+                }
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Company (optional)</mat-label>
+                <input matInput formControlName="company" autocomplete="organization" />
+              </mat-form-field>
+            </div>
+            <mat-form-field appearance="outline">
+              <mat-label>Message</mat-label>
+              <textarea matInput formControlName="message" rows="5"></textarea>
+              @if (form.controls.message.hasError('required')) {
+                <mat-error>Please write a short message.</mat-error>
+              } @else if (form.controls.message.hasError('minlength')) {
+                <mat-error>A little more detail, please (10+ characters).</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="ar-form__actions">
+              @if (email) {
+                <button mat-flat-button class="ar-btn ar-btn--primary" type="submit">
+                  <mat-icon svgIcon="mail" /> Prepare email
+                </button>
+              }
+              @if (whatsapp) {
+                <button mat-stroked-button class="ar-btn ar-btn--ghost" type="button" (click)="send('whatsapp')">
+                  <mat-icon svgIcon="whatsapp" /> Send via WhatsApp
+                </button>
+              }
+              @if (!hasDirectChannel) {
+                <button mat-flat-button class="ar-btn ar-btn--primary" type="button" (click)="sendViaLinkedIn()">
+                  <mat-icon svgIcon="linkedin" /> Copy &amp; message on LinkedIn
+                </button>
+              }
+            </div>
+            <p class="ar-form__hint" role="status">
+              @if (prepared()) {
+                {{ prepared() }}
+              } @else if (hasDirectChannel) {
+                Nothing is sent from this site — your own email or WhatsApp app opens with the message ready.
+              } @else {
+                Direct email and WhatsApp details are coming soon. LinkedIn is the fastest way to reach me today.
+              }
+            </p>
+          </form>
+        </div>
+        <div class="ar-contact__hinge" aria-hidden="true"></div>
+        <div class="ar-contact__keyboard" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>

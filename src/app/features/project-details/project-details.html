@@ -1,0 +1,93 @@
+@if (project(); as p) {
+  <article class="ar-section ar-detail" [style.--accent]="p.accent">
+    <div class="ar-container">
+      <a class="ar-link ar-detail__back" routerLink="/" fragment="projects"><mat-icon svgIcon="back" /> All projects</a>
+
+      <header class="ar-detail__head">
+        <span class="ar-eyebrow">{{ p.kind === 'enterprise' ? 'Enterprise case study' : 'Personal project' }}</span>
+        <h1 class="ar-section-title">{{ p.name }}</h1>
+        <p class="ar-detail__category">{{ p.category }}</p>
+        <div class="ar-detail__tags">
+          <span class="ar-tag ar-tag--bronze">{{ p.status }}</span>
+          @if (p.kind === 'enterprise') {
+            <span class="ar-tag"><mat-icon svgIcon="lock" /> Private Repository</span>
+          }
+        </div>
+      </header>
+
+      <div class="ar-detail__visual">
+        <app-project-visual [project]="p" />
+      </div>
+
+      <div class="ar-detail__grid">
+        <section aria-labelledby="d-overview">
+          <h2 id="d-overview" class="ar-detail__h">Overview</h2>
+          <p class="ar-detail__lead">{{ p.overview }}</p>
+
+          <h2 class="ar-detail__h">Technical contribution</h2>
+          <p>{{ p.contribution }}</p>
+
+          <h2 class="ar-detail__h">Relevant features</h2>
+          <ul class="ar-detail__features">
+            @for (f of p.features; track f) {
+              <li>{{ f }}</li>
+            }
+          </ul>
+        </section>
+
+        <aside class="ar-detail__aside" aria-label="Project facts">
+          <dl>
+            <div>
+              <dt>Category</dt>
+              <dd>{{ p.category }}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{{ p.status }}</dd>
+            </div>
+            <div>
+              <dt>Technology stack</dt>
+              <dd>
+                <ul class="ar-detail__stack">
+                  @for (s of p.stack; track s) {
+                    <li>{{ s }}</li>
+                  }
+                </ul>
+              </dd>
+            </div>
+          </dl>
+          <div class="ar-detail__actions">
+            @if (p.liveUrl) {
+              <a mat-flat-button class="ar-btn ar-btn--primary" [href]="p.liveUrl" target="_blank" rel="noopener">
+                Live demo <mat-icon iconPositionEnd svgIcon="external" />
+              </a>
+            }
+            @if (p.kind === 'personal') {
+              <a mat-stroked-button class="ar-btn ar-btn--ghost" [href]="p.repoUrl ?? github" target="_blank" rel="noopener">
+                <mat-icon svgIcon="github" /> {{ p.repoUrl ? 'Repository' : 'GitHub profile' }}
+              </a>
+            } @else {
+              <p class="ar-detail__private">
+                Source code and screenshots stay private under enterprise confidentiality.
+              </p>
+            }
+          </div>
+        </aside>
+      </div>
+
+      <a class="ar-detail__next" [routerLink]="['/projects', next().slug]">
+        <span class="ar-mono">Next project</span>
+        <strong>{{ next().name }}</strong>
+        <mat-icon svgIcon="arrow" />
+      </a>
+    </div>
+  </article>
+} @else {
+  <section class="ar-section ar-detail">
+    <div class="ar-container">
+      <h1 class="ar-section-title">Project not found</h1>
+      <p class="ar-lead">That project doesn't exist or has moved.</p>
+      <p><a class="ar-link" routerLink="/" fragment="projects">Back to all projects</a></p>
+    </div>
+  </section>
+}
